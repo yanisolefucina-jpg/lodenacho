@@ -40,8 +40,7 @@ header h1{margin:0;font-size:1.35rem;color:#fbc02d}
 #admin input,#admin select{width:100%;padding:8px;margin-bottom:10px;box-sizing:border-box}
 .btn-adm{display:block;margin:30px auto 0;background:none;border:1px solid #ccc;color:#777;padding:6px 12px;border-radius:5px;cursor:pointer}
 </style>
-</head>
-<body>
+</head><body>
 <header>
 <div style="display:flex;align-items:center;gap:10px;">
 <img src="https://postimg.cc" alt="Logo Lo de Nacho" style="width:48px;height:48px;border-radius:50%;object-fit:cover;">
@@ -75,8 +74,7 @@ header h1{margin:0;font-size:1.35rem;color:#fbc02d}
 </div>
 <div class="grid" id="grid"></div>
 <button class="btn-adm" onclick="adm()">⚙️ Modo Admin</button>
-</div>
-<div id="carrito">
+</div><div id="carrito">
 <h2>Tu Pedido</h2>
 <div id="lista"></div>
 <div class="tot">Total: $<span id="tot">0</span></div>
@@ -99,53 +97,65 @@ header h1{margin:0;font-size:1.35rem;color:#fbc02d}
 </div>
 <button class="btn-w" onclick="wa()">📲 Enviar Pedido por WhatsApp</button>
 <button class="btn-s" onclick="verC(0)">Seguir comprando</button>
-</div><script>
+</div>
+<script>
 const tel="5493518197817";
 let onAdm=false,carro=[],catAct="Todo";
+const f={
+pl:"https://unsplash.com",
+mi:"https://unsplash.com",
+lo:"https://unsplash.com",
+em:"https://unsplash.com",
+pi:"https://unsplash.com",
+gu:"https://unsplash.com",
+po:"https://unsplash.com",
+be:"https://unsplash.com"
+};
 const cats=[{id:"Todo",t:"📋 Todo"},{id:"Platos",t:"🍽️ Platos"},{id:"Sandwich de Milanesa",t:"🥖 Sándwich Milanesa"},{id:"Lomos",t:"🥪 Lomos"},{id:"Empanadas",t:"🥟 Empanadas"},{id:"Pizzas",t:"🍕 Pizzas"},{id:"Guarniciones",t:"🍟 Guarniciones"},{id:"Pollo a la Parrilla",t:"🍗 Pollo a la Parrilla"},{id:"Bebidas",t:"🥤 Bebidas"}];
 const base=[
-{cat:"Platos",n:"Milanesa a la Napolitana + Guarnición",d:"Con salsa casera, jamón, queso gratinado y guarnición.",p:14000,i:"platos.jpg"},
-{cat:"Platos",n:"Milanesa a Caballo + Ensalada",d:"Milanesa con dos huevos fritos encima y ensalada fresca.",p:14000,i:"platos.jpg"},
-{cat:"Platos",n:"Tortilla de Papas + Ensalada",d:"Tortilla casera bien jugosa acompañada de ensalada.",p:14000,i:"platos.jpg"},
-{cat:"Platos",n:"Costeleta de Cerdo con Puré",d:"Costeleta dorada a la plancha con puré casero.",p:14000,i:"platos.jpg"},
-{cat:"Platos",n:"1/4 Pollo al Horno c/ Papas",d:"Cuarto de pollo dorado al horno con papas.",p:14000,i:"platos.jpg"},
-{cat:"Platos",n:"Hamburguesa al Plato Napolitana",d:"A la napolitana con arroz y huevo frito.",p:14000,i:"platos.jpg"},
-{cat:"Sandwich de Milanesa",n:"Sándwich Milanesa de Carne + Papas",d:"Completo con lechuga, tomate, jamón, queso, huevo y papas.",p:15000,i:"mila.jpg"},
-{cat:"Sandwich de Milanesa",n:"Sándwich Milanesa de Pollo + Papas",d:"Pechuga empanada completa con papas fritas.",p:14000,i:"mila.jpg"},
-{cat:"Sandwich de Milanesa",n:"Sándwich Milanesa de Cerdo + Papas",d:"Milanesa de cerdo completa con papas fritas.",p:13000,i:"mila.jpg"},
-{cat:"Sandwich de Milanesa",n:"Sándwich Milanesa Tucumano + Papas",d:"El auténtico tucumano completo con papas fritas.",p:17000,i:"mila.jpg"},
-{cat:"Sandwich de Milanesa",n:"Sándwich Milanesa Napolitana + Papas",d:"Con salsa, jamón y muzzarella gratinada + papas.",p:16000,i:"mila.jpg"},
-{cat:"Lomos",n:"Lomito de Ternera con Papas",d:"Lomo tierno completo con jamón, queso, huevo y papas.",p:17000,i:"lomo.jpg"},
-{cat:"Lomos",n:"Lomito Doble Carne con Papas",d:"Doble porción de lomo completo con papas fritas.",p:20000,i:"lomo.jpg"},
-{cat:"Lomos",n:"Lomito de Pollo con Papas",d:"Pechuga grillada completa con papas fritas.",p:15000,i:"lomo.jpg"},
-{cat:"Lomos",n:"Lomito Napolitano con Papas",d:"Cubierto con salsa, jamón y queso + papas fritas.",p:18500,i:"lomo.jpg"},
-{cat:"Empanadas",n:"Docena de Empanadas",d:"Criollas, dulces, saladas, árabes, jamón y queso o pollo.",p:20000,i:"empanadas.jpg"},
-{cat:"Empanadas",n:"Docena y Media de Empanadas",d:"18 empanadas. Gustos: criollas, dulces, árabes, J&Q o pollo.",p:29000,i:"empanadas.jpg"},
-{cat:"Empanadas",n:"Media Docena de Empanadas",d:"6 empanadas. Gustos: criollas, dulces, árabes, J&Q o pollo.",p:12000,i:"empanadas.jpg"},{cat:"Pizzas",n:"Pizza Muzzarella",d:"Salsa casera, abundante muzzarella, orégano y aceitunas.",p:12000,i:"pizza.jpg"},
-{cat:"Pizzas",n:"Pizza Napolitana",d:"Muzzarella, rodajas de tomate fresco, ajo, orégano y aceitunas.",p:14000,i:"pizza.jpg"},
-{cat:"Pizzas",n:"Pizza Calabresa",d:"Muzzarella, rodajas de longaniza calabresa y aceitunas.",p:17000,i:"pizza.jpg"},
-{cat:"Pizzas",n:"Pizza Doble Queso",d:"Extra porción de muzzarella gratinada y aceitunas.",p:19000,i:"pizza.jpg"},
-{cat:"Guarniciones",n:"Porción de Papas con Huevos",d:"Papas fritas crocantes con huevos fritos.",p:12000,i:"guarnicion.jpg"},
-{cat:"Guarniciones",n:"Porción de Papas Fritas",d:"Porción abundante de papas fritas doradas.",p:10000,i:"guarnicion.jpg"},
-{cat:"Guarniciones",n:"Ensalada Rusa",d:"Papas, zanahoria, arvejas y mayonesa casera.",p:10000,i:"guarnicion.jpg"},
-{cat:"Guarniciones",n:"Ensalada Mixta",d:"Lechuga, tomate y cebolla fresca.",p:9000,i:"guarnicion.jpg"},
-{cat:"Guarniciones",n:"Fideos con Crema y Queso",d:"Porción abundante con crema y queso rallado.",p:10000,i:"guarnicion.jpg"},
-{cat:"Guarniciones",n:"Puré Mixto (Abundante)",d:"Puré casero de papa y calabaza.",p:10000,i:"guarnicion.jpg"},
-{cat:"Guarniciones",n:"Arroz Blanco con Huevo y Queso",d:"Porción de arroz con huevo y queso.",p:8000,i:"guarnicion.jpg"},
-{cat:"Guarniciones",n:"Omelette Jamón y Queso",d:"Omelette relleno de jamón cocido y queso.",p:7000,i:"guarnicion.jpg"},
-{cat:"Pollo a la Parrilla",n:"Pollo Entero con Papas Fritas Grande",d:"Pollo entero a las brasas con porción grande de papas.",p:30000,i:"pollo.jpg"},
-{cat:"Pollo a la Parrilla",n:"Medio Pollo con Papas Fritas",d:"1/2 pollo a la parrilla con papas fritas.",p:18000,i:"pollo.jpg"},
-{cat:"Pollo a la Parrilla",n:"1/4 de Pollo con Papas Fritas",d:"Cuarto de pollo a la parrilla con papas fritas.",p:12000,i:"pollo.jpg"},
-{cat:"Bebidas",n:"Coca-Cola 500ml",d:"Botella 500ml bien fría.",p:4000,i:"bebidas.jpg"},
-{cat:"Bebidas",n:"Coca-Cola Zero 500ml",d:"Botella 500ml sin azúcar bien fría.",p:4000,i:"bebidas.jpg"},
-{cat:"Bebidas",n:"Fanta 500ml",d:"Botella 500ml bien fría.",p:4000,i:"bebidas.jpg"},
-{cat:"Bebidas",n:"Sprite 500ml",d:"Botella 500ml bien fría.",p:4000,i:"bebidas.jpg"},
-{cat:"Bebidas",n:"Agua Villavicencio",d:"Botella mineral bien fría.",p:4000,i:"bebidas.jpg"},
-{cat:"Bebidas",n:"Cerveza Quilmes 500ml",d:"Lata/botella 500ml bien fría.",p:6000,i:"bebidas.jpg"},
-{cat:"Bebidas",n:"Cerveza Andes Roja 500ml",d:"500ml bien fría.",p:7000,i:"bebidas.jpg"},
-{cat:"Bebidas",n:"Cerveza Andes Rubia 500ml",d:"500ml bien fría.",p:7000,i:"bebidas.jpg"}
+{cat:"Platos",n:"Milanesa a la Napolitana + Guarnición",d:"Con salsa casera, jamón, queso gratinado y guarnición.",p:14000,i:f.pl},
+{cat:"Platos",n:"Milanesa a Caballo + Ensalada",d:"Milanesa con dos huevos fritos encima y ensalada fresca.",p:14000,i:f.pl},
+{cat:"Platos",n:"Tortilla de Papas + Ensalada",d:"Tortilla casera bien jugosa acompañada de ensalada.",p:14000,i:f.pl},
+{cat:"Platos",n:"Costeleta de Cerdo con Puré",d:"Costeleta dorada a la plancha con puré casero.",p:14000,i:f.pl},
+{cat:"Platos",n:"1/4 Pollo al Horno c/ Papas",d:"Cuarto de pollo dorado al horno con papas.",p:14000,i:f.pl},
+{cat:"Platos",n:"Hamburguesa al Plato Napolitana",d:"A la napolitana con arroz y huevo frito.",p:14000,i:f.pl},
+{cat:"Sandwich de Milanesa",n:"Sándwich Milanesa de Carne + Papas",d:"Completo con lechuga, tomate, jamón, queso, huevo y papas.",p:15000,i:f.mi},
+{cat:"Sandwich de Milanesa",n:"Sándwich Milanesa de Pollo + Papas",d:"Pechuga empanada completa con papas fritas.",p:14000,i:f.mi},
+{cat:"Sandwich de Milanesa",n:"Sándwich Milanesa de Cerdo + Papas",d:"Milanesa de cerdo completa con papas fritas.",p:13000,i:f.mi},
+{cat:"Sandwich de Milanesa",n:"Sándwich Milanesa Tucumano + Papas",d:"El auténtico tucumano completo con papas fritas.",p:17000,i:f.mi},
+{cat:"Sandwich de Milanesa",n:"Sándwich Milanesa Napolitana + Papas",d:"Con salsa, jamón y muzzarella gratinada + papas.",p:16000,i:f.mi},
+{cat:"Lomos",n:"Lomito de Ternera con Papas",d:"Lomo tierno completo con jamón, queso, huevo y papas.",p:17000,i:f.lo},
+{cat:"Lomos",n:"Lomito Doble Carne con Papas",d:"Doble porción de lomo completo con papas fritas.",p:20000,i:f.lo},
+{cat:"Lomos",n:"Lomito de Pollo con Papas",d:"Pechuga grillada completa con papas fritas.",p:15000,i:f.lo},
+{cat:"Lomos",n:"Lomito Napolitano con Papas",d:"Cubierto con salsa, jamón y queso + papas fritas.",p:18500,i:f.lo},
+{cat:"Empanadas",n:"Docena de Empanadas",d:"Criollas, dulces, saladas, árabes, jamón y queso o pollo.",p:20000,i:f.em},
+{cat:"Empanadas",n:"Docena y Media de Empanadas",d:"18 empanadas. Gustos: criollas, dulces, árabes, J&Q o pollo.",p:29000,i:f.em},
+{cat:"Empanadas",n:"Media Docena de Empanadas",d:"6 empanadas. Gustos: criollas, dulces, árabes, J&Q o pollo.",p:12000,i:f.em},
+ {cat:"Pizzas",n:"Pizza Muzzarella",d:"Salsa casera, abundante muzzarella, orégano y aceitunas.",p:12000,i:f.pi},
+{cat:"Pizzas",n:"Pizza Napolitana",d:"Muzzarella, rodajas de tomate fresco, ajo, orégano y aceitunas.",p:14000,i:f.pi},
+{cat:"Pizzas",n:"Pizza Calabresa",d:"Muzzarella, rodajas de longaniza calabresa y aceitunas.",p:17000,i:f.pi},
+{cat:"Pizzas",n:"Pizza Doble Queso",d:"Extra porción de muzzarella gratinada y aceitunas.",p:19000,i:f.pi},
+{cat:"Guarniciones",n:"Porción de Papas con Huevos",d:"Papas fritas crocantes con huevos fritos.",p:12000,i:f.gu},
+{cat:"Guarniciones",n:"Porción de Papas Fritas",d:"Porción abundante de papas fritas doradas.",p:10000,i:f.gu},
+{cat:"Guarniciones",n:"Ensalada Rusa",d:"Papas, zanahoria, arvejas y mayonesa casera.",p:10000,i:f.gu},
+{cat:"Guarniciones",n:"Ensalada Mixta",d:"Lechuga, tomate y cebolla fresca.",p:9000,i:f.gu},
+{cat:"Guarniciones",n:"Fideos con Crema y Queso",d:"Porción abundante con crema y queso rallado.",p:10000,i:f.gu},
+{cat:"Guarniciones",n:"Puré Mixto (Abundante)",d:"Puré casero de papa y calabaza.",p:10000,i:f.gu},
+{cat:"Guarniciones",n:"Arroz Blanco con Huevo y Queso",d:"Porción de arroz con huevo y queso.",p:8000,i:f.gu},
+{cat:"Guarniciones",n:"Omelette Jamón y Queso",d:"Omelette relleno de jamón cocido y queso.",p:7000,i:f.gu},
+{cat:"Pollo a la Parrilla",n:"Pollo Entero con Papas Fritas Grande",d:"Pollo entero a las brasas con porción grande de papas.",p:30000,i:f.po},
+{cat:"Pollo a la Parrilla",n:"Medio Pollo con Papas Fritas",d:"1/2 pollo a la parrilla con papas fritas.",p:18000,i:f.po},
+{cat:"Pollo a la Parrilla",n:"1/4 de Pollo con Papas Fritas",d:"Cuarto de pollo a la parrilla con papas fritas.",p:12000,i:f.po},
+{cat:"Bebidas",n:"Coca-Cola 500ml",d:"Botella 500ml bien fría.",p:4000,i:f.be},
+{cat:"Bebidas",n:"Coca-Cola Zero 500ml",d:"Botella 500ml sin azúcar bien fría.",p:4000,i:f.be},
+{cat:"Bebidas",n:"Fanta 500ml",d:"Botella 500ml bien fría.",p:4000,i:f.be},
+{cat:"Bebidas",n:"Sprite 500ml",d:"Botella 500ml bien fría.",p:4000,i:f.be},
+{cat:"Bebidas",n:"Agua Villavicencio",d:"Botella mineral bien fría.",p:4000,i:f.be},
+{cat:"Bebidas",n:"Cerveza Quilmes 500ml",d:"Lata/botella 500ml bien fría.",p:6000,i:f.be},
+{cat:"Bebidas",n:"Cerveza Andes Roja 500ml",d:"500ml bien fría.",p:7000,i:f.be},
+{cat:"Bebidas",n:"Cerveza Andes Rubia 500ml",d:"500ml bien fría.",p:7000,i:f.be}
 ];
-let prods=JSON.parse(localStorage.getItem("nachoCarta2027"))||base;
+let prods=JSON.parse(localStorage.getItem("nachoCartaFinal"))||base;
 function dTabs(){
 const b=document.getElementById("tabs");b.innerHTML="";
 cats.forEach(c=>{
@@ -170,13 +180,13 @@ if(onAdm){onAdm=false;document.getElementById("admin").style.display="none";dib(
 if(prompt("Clave Admin:")==="1234"){onAdm=true;document.getElementById("admin").style.display="block";dib();}
 }
 function crear(){
-const cat=document.getElementById("n-cat").value,n=document.getElementById("n-nom").value,d=document.getElementById("n-des").value,p=Number(document.getElementById("n-pre").value),f=document.getElementById("n-fot").files[0];
+const cat=document.getElementById("n-cat").value,n=document.getElementById("n-nom").value,d=document.getElementById("n-des").value,p=Number(document.getElementById("n-pre").value),fot=document.getElementById("n-fot").files[0];
 if(!n||!p)return alert("Falta nombre o precio");
-if(f){const r=new FileReader();r.onload=e=>saveP(cat,n,d,p,e.target.result);r.readAsDataURL(f);}
-else saveP(cat,n,d,p,"platos.jpg");
+if(fot){const r=new FileReader();r.onload=e=>saveP(cat,n,d,p,e.target.result);r.readAsDataURL(fot);}
+else saveP(cat,n,d,p,f.pl);
 }
-function saveP(cat,n,d,p,i){prods.push({cat,n,d,p,i});localStorage.setItem("nachoCarta2027",JSON.stringify(prods));dib();alert("¡Agregado!");}
-function delP(idx){prods.splice(idx,1);localStorage.setItem("nachoCarta2027",JSON.stringify(prods));dib();}
+function saveP(cat,n,d,p,i){prods.push({cat,n,d,p,i});localStorage.setItem("nachoCartaFinal",JSON.stringify(prods));dib();alert("¡Agregado!");}
+function delP(idx){prods.splice(idx,1);localStorage.setItem("nachoCartaFinal",JSON.stringify(prods));dib();}
 function addC(idx){carro.push(prods[idx]);actC();alert("Agregado: "+prods[idx].n);}
 function delC(idx){carro.splice(idx,1);actC();}
 function actC(){
@@ -200,4 +210,4 @@ window.open(atob("aHR0cHM6Ly9hcGkud2hhdHNhcHAuY29tL3NlbmQ/cGhvbmU9")+tel+"&text=
 dTabs();dib();
 </script>
 </body>
-</html>
+</html> 
