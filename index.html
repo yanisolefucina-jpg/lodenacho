@@ -1,349 +1,203 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sabores Caseros - Pedidos Online</title>
-  <style>
-    :root {
-      --primary: #e63946;
-      --primary-dark: #c1121f;
-      --whatsapp: #25D366;
-      --bg: #f8f9fa;
-      --card: #ffffff;
-      --text: #1d3557;
-      --muted: #6c757d;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body { background-color: var(--bg); color: var(--text); padding-bottom: 90px; }
-
-    header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: white;
-      padding: 20px 16px;
-      text-align: center;
-      border-bottom-left-radius: 20px;
-      border-bottom-right-radius: 20px;
-      box-shadow: 0 4px 12px rgba(230, 57, 70, 0.25);
-    }
-    header h1 { font-size: 1.5rem; margin-bottom: 4px; }
-    header p { font-size: 0.9rem; opacity: 0.9; }
-
-    .categories {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 14px 16px;
-    }
-    .cat-btn {
-      background: white;
-      border: 1px solid #dee2e6;
-      padding: 8px 16px;
-      border-radius: 20px;
-      font-weight: 600;
-      font-size: 0.85rem;
-      color: var(--text);
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .cat-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
-
-    .container { max-width: 900px; margin: 0 auto; padding: 0 16px; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      background: var(--card);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
-      display: flex;
-      flex-direction: column;
-    }
-    .card img {
-      width: 100%;
-      height: 170px;
-      object-fit: cover;
-      background: #eee;
-    }
-    .card-body { padding: 14px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-    .card-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; }
-    .card-desc { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; line-height: 1.3; }
-    .card-footer { display: flex; justify-content: space-between; align-items: center; }
-    .price { font-size: 1.15rem; font-weight: 800; color: var(--primary); }
-    .add-btn {
-      background: var(--primary);
-      color: white;
-      border: none;
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .cart-bar {
-      position: fixed;
-      bottom: 16px;
-      left: 16px;
-      right: 16px;
-      max-width: 868px;
-      margin: 0 auto;
-      background: var(--text);
-      color: white;
-      padding: 14px 20px;
-      border-radius: 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
-      cursor: pointer;
-      z-index: 100;
-    }
-    .cart-bar.hidden { display: none; }
-
-    .modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.5);
-      display: none;
-      justify-content: center;
-      align-items: flex-end;
-      z-index: 200;
-    }
-    .modal.open { display: flex; }
-    .modal-content {
-      background: white;
-      width: 100%;
-      max-width: 600px;
-      border-top-left-radius: 24px;
-      border-top-right-radius: 24px;
-      padding: 20px;
-      max-height: 85vh;
-      overflow-y: auto;
-    }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-    .close-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; }
-    .cart-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 0;
-      border-bottom: 1px solid #eee;
-    }
-    .qty-controls { display: flex; align-items: center; gap: 10px; }
-    .qty-btn {
-      width: 28px; height: 28px; border-radius: 50%; border: 1px solid #ccc;
-      background: #f8f9fa; font-weight: bold; cursor: pointer;
-    }
-    .form-group { margin-top: 14px; }
-    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
-    .form-group input, .form-group select {
-      width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 10px; font-size: 0.95rem;
-    }
-    .whatsapp-btn {
-      width: 100%;
-      background: var(--whatsapp);
-      color: white;
-      border: none;
-      padding: 14px;
-      border-radius: 12px;
-      font-size: 1rem;
-      font-weight: 700;
-      margin-top: 18px;
-      cursor: pointer;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lo de Nacho - Comidas</title>
+<meta property="og:title" content="🍔 Lo de Nacho - Pedí Online">
+<meta property="og:description" content="Platos, Lomos, Sándwiches de Milanesa, Empanadas, Pizzas y Pollo a la Parrilla.">
+<meta property="og:image" content="https://postimg.cc">
+<style>
+body{font-family:Arial,sans-serif;margin:0;padding:0 0 60px;background:#f8f9fa;color:#333}
+header{background:#1e1e1e;color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;border-bottom:4px solid #d32f2f}
+header h1{margin:0;font-size:1.35rem;color:#fbc02d}
+.btn-c{background:#d32f2f;color:#fff;border:none;padding:10px 16px;border-radius:25px;cursor:pointer;font-weight:bold}
+.banner{background:#2c2c2c;color:#fff;text-align:center;padding:20px 15px;border-bottom:3px solid #fbc02d}
+.banner h2{margin:0 0 6px;color:#fbc02d;font-size:1.4rem}
+.banner p{margin:0;font-size:0.95rem}
+.tabs{background:#fff;padding:10px;position:sticky;top:72px;z-index:90;box-shadow:0 2px 6px rgba(0,0,0,.08);display:flex;gap:8px;overflow-x:auto;white-space:nowrap}
+.tab{background:#eee;color:#333;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer;font-size:.9rem}
+.tab.act{background:#d32f2f;color:#fff}
+.cont{max-width:1000px;margin:20px auto;padding:0 15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,.1);display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.card img{width:100%;height:170px;object-fit:cover;display:block;background:#eee}
+.tag{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.78);color:#fbc02d;padding:4px 9px;border-radius:12px;font-size:.75rem;font-weight:bold}
+.info{padding:15px;text-align:center}
+.info h3{margin:0 0 8px;font-size:1.1rem}
+.info p{margin:0 0 10px;font-size:.88rem;color:#666}
+.prec{font-size:1.3rem;font-weight:bold;color:#d32f2f;margin-bottom:12px}
+.btn-a{background:#1e1e1e;color:#fbc02d;border:none;padding:12px;width:100%;border-radius:8px;cursor:pointer;font-weight:bold}
+.btn-x{position:absolute;top:8px;right:8px;background:red;color:#fff;border:none;border-radius:50%;width:28px;height:28px;font-weight:bold;cursor:pointer;display:none}
+#carrito{display:none;position:fixed;top:0;right:0;width:340px;max-width:92%;height:100%;background:#fff;box-shadow:-4px 0 15px rgba(0,0,0,.3);padding:20px;box-sizing:border-box;overflow-y:auto;z-index:1000}
+.item{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding:10px 0}
+.tot{font-size:1.3rem;font-weight:bold;margin:15px 0;text-align:right;color:#d32f2f}
+.datos{background:#f4f4f4;padding:12px;border-radius:8px;margin-bottom:15px}
+.datos input,.datos select{width:100%;padding:8px;margin:5px 0 10px;box-sizing:border-box}
+.btn-w{background:#25D366;color:#fff;border:none;padding:13px;width:100%;border-radius:8px;font-weight:bold;cursor:pointer;margin-bottom:10px}
+.btn-s{background:#777;color:#fff;border:none;padding:10px;width:100%;border-radius:8px;cursor:pointer}
+#admin{display:none;background:#fff3cd;border:2px solid #fbc02d;padding:15px;border-radius:10px;margin-bottom:20px}
+#admin input,#admin select{width:100%;padding:8px;margin-bottom:10px;box-sizing:border-box}
+.btn-adm{display:block;margin:30px auto 0;background:none;border:1px solid #ccc;color:#777;padding:6px 12px;border-radius:5px;cursor:pointer}
+</style>
 </head>
 <body>
-
-  <header>
-    <h1>Sabores de Mamá</h1>
-    <p>Comida casera hecha con amor • Envíos a domicilio</p>
-  </header>
-
-  <div class="container">
-    <div class="categories" id="category-filters"></div>
-    <div class="grid" id="product-grid"></div>
-  </div>
-
-  <div class="cart-bar hidden" id="cart-bar" onclick="toggleModal(true)">
-    <span>🛒 <strong id="cart-count">0</strong> productos</span>
-    <span>Ver pedido • <strong id="cart-total">$0</strong></span>
-  </div>
-
-  <div class="modal" id="cart-modal">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h2>Tu Pedido</h2>
-        <button class="close-btn" onclick="toggleModal(false)">&times;</button>
-      </div>
-      <div id="cart-items"></div>
-      <div class="form-group">
-        <label>Tu Nombre</label>
-        <input type="text" id="customer-name" placeholder="Ej: Juan Pérez" />
-      </div>
-      <div class="form-group">
-        <label>Entrega</label>
-        <select id="delivery-type" onchange="toggleAddress()">
-          <option value="Envío a domicilio">Envío a domicilio</option>
-          <option value="Retiro por el local">Retiro por el local</option>
-        </select>
-      </div>
-      <div class="form-group" id="address-group">
-        <label>Dirección de entrega</label>
-        <input type="text" id="customer-address" placeholder="Calle, número y barrio" />
-      </div>
-      <button class="whatsapp-btn" onclick="sendWhatsApp()">📲 Enviar pedido por WhatsApp</button>
-    </div>
-  </div>
-
-  <script>
-    const WHATSAPP_NUMBER = "5493516797816";
-
-    const products = [
-      {
-        id: 1,
-        name: "Docena de Empanadas Criollas",
-        category: "Empanadas",
-        price: 12000,
-        desc: "Carne cortada a cuchillo, huevo, aceitunas y un toque suave de comino.",
-        img: "https://unsplash.com"
-      },
-      {
-        id: 2,
-        name: "Docena de Empanadas Árabes",
-        category: "Empanadas",
-        price: 12500,
-        desc: "Receta tradicional macerada en limón fresco, tomate y cebolla.",
-        img: "https://unsplash.com"
-      },
-      {
-        id: 3,
-        name: "Milanesa Napolitana con Papas",
-        category: "Minutas",
-        price: 9500,
-        desc: "Ternera tiernizada con salsa casera, jamón, mozzarella y papas fritas.",
-        img: "https://unsplash.com"
-      },
-      {
-        id: 4,
-        name: "Tarta Pascualina Casera",
-        category: "Tartas",
-        price: 7800,
-        desc: "Masa criolla casera rellena de acelga fresca, ricota y huevo duro.",
-        img: "https://unsplash.com"
-      }
-    ];
-
-    let cart = {};
-    let currentCategory = "Todas";
-
-    function renderCategories() {
-      const cats = ["Todas", ...new Set(products.map(p => p.category))];
-      document.getElementById("category-filters").innerHTML = cats.map(c =>
-        `<button class="cat-btn ${c === currentCategory ? 'active' : ''}" onclick="filterCategory('${c}')">${c}</button>`
-      ).join("");
-    }
-
-    function filterCategory(cat) {
-      currentCategory = cat;
-      renderCategories();
-      renderProducts();
-    }
-
-    function renderProducts() {
-      const filtered = currentCategory === "Todas" ? products : products.filter(p => p.category === currentCategory);
-      document.getElementById("product-grid").innerHTML = filtered.map(p => `
-        <div class="card">
-          <img src="${p.img}" alt="${p.name}" />
-          <div class="card-body">
-            <div>
-              <div class="card-title">${p.name}</div>
-              <div class="card-desc">${p.desc}</div>
-            </div>
-            <div class="card-footer">
-              <span class="price">$${p.price.toLocaleString('es-AR')}</span>
-              <button class="add-btn" onclick="addToCart(${p.id})">+ Agregar</button>
-            </div>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function addToCart(id) {
-      cart[id] = (cart[id] || 0) + 1;
-      updateCartUI();
-    }
-
-    function changeQty(id, delta) {
-      cart[id] = (cart[id] || 0) + delta;
-      if (cart[id] <= 0) delete cart[id];
-      updateCartUI();
-      renderCartItems();
-    }
-
-    function updateCartUI() {
-      let count = 0, total = 0;
-      for (const [id, qty] of Object.entries(cart)) {
-        const prod = products.find(p => p.id == id);
-        count += qty;
-        total += prod.price * qty;
-      }
-      const bar = document.getElementById("cart-bar");
-      if (count > 0) {
-        bar.classList.remove("hidden");
-        document.getElementById("cart-count").innerText = count;
-        document.getElementById("cart-total").innerText = "$" + total.toLocaleString('es-AR');
-      } else {
-        bar.classList.add("hidden");
-        toggleModal(false);
-      }
-    }
-
-    function toggleModal(open) {
-      document.getElementById("cart-modal").classList.toggle("open", open);
-      if (open) renderCartItems();
-    }
-
-    function renderCartItems() {
-      let html = "", total = 0;
-      for (const [id, qty] of Object.entries(cart)) {
-        const prod = products.find(p => p.id == id);
-Usa el código con precaución.
-const sub = prod.price * qty;
-total += sub;
-html += <div class="cart-item"><div><strong>${prod.name}</strong><br/><small>$${sub.toLocaleString('es-AR')}</small></div><div class="qty-controls"><button class="qty-btn" onclick="changeQty(${id}, -1)">-</button><span>${qty}</span><button class="qty-btn" onclick="changeQty(${id}, 1)">+</button></div></div>;
+<header>
+<div style="display:flex;align-items:center;gap:10px;">
+<img src="https://postimg.cc" alt="Logo Lo de Nacho" style="width:48px;height:48px;border-radius:50%;object-fit:cover;">
+<h1>Lo de Nacho</h1>
+</div>
+<button class="btn-c" onclick="verC(1)">🛒 Pedido (<span id="cnt">0</span>)</button>
+</header>
+<div class="banner">
+<h2>¡El verdadero sabor casero!</h2>
+<p>🛵 Envíos a: <b>Villa Allende • Mendiolaza • Rivera Indarte • Saldán</b></p>
+</div>
+<div class="tabs" id="tabs"></div>
+<div class="cont">
+<div id="admin">
+<h3>⚙️ Agregar Comida</h3>
+<select id="n-cat">
+<option value="Platos">🍽️ Platos</option>
+<option value="Sandwich de Milanesa">🥖 Sándwich de Milanesa</option>
+<option value="Lomos">🥪 Lomos</option>
+<option value="Empanadas">🥟 Empanadas</option>
+<option value="Pizzas">🍕 Pizzas</option>
+<option value="Guarniciones">🍟 Guarniciones</option>
+<option value="Pollo a la Parrilla">🍗 Pollo a la Parrilla</option>
+<option value="Bebidas">🥤 Bebidas</option>
+</select>
+<input type="text" id="n-nom" placeholder="Nombre de la comida">
+<input type="text" id="n-des" placeholder="Descripción">
+<input type="number" id="n-pre" placeholder="Precio (solo números)">
+<input type="file" id="n-fot" accept="image/*">
+<button class="btn-a" onclick="crear()">+ Guardar Comida</button>
+</div>
+<div class="grid" id="grid"></div>
+<button class="btn-adm" onclick="adm()">⚙️ Modo Admin</button>
+</div>
+<div id="carrito">
+<h2>Tu Pedido</h2>
+<div id="lista"></div>
+<div class="tot">Total: $<span id="tot">0</span></div>
+<div class="datos">
+<label>Nombre y Dirección:</label>
+<input type="text" id="dir" placeholder="Ej: Juan - Villa Allende">
+<label>Aclaraciones (ej. gustos de empanadas o guarnición):</label>
+<input type="text" id="nota" placeholder="Ej: 6 criollas y 6 jamón y queso">
+<label>Forma de Pago:</label>
+<select id="pago" onchange="verM()">
+<option value="Efectivo">Efectivo al recibir</option>
+<option value="Transferencia">Transferencia (Naranja X / Mercado Pago)</option>
+</select>
+</div>
+<div id="mp" style="display:none;background:#f3e5f5;border:2px solid #7b1fa2;padding:12px;border-radius:8px;margin-bottom:12px;text-align:center;">
+<div style="font-size:0.85rem;color:#4a148c;font-weight:bold;">🟠 NARANJA X - Transferencia</div>
+<div style="font-size:1.15rem;font-weight:bold;margin:5px 0;color:#000;">NACHOCABJ120</div>
+<div style="font-size:0.8rem;color:#555;margin-bottom:8px;">Titular: IGNACIO JAVIER VEGA</div>
+<button type="button" onclick="copiarAlias()" style="background:#7b1fa2;color:white;border:none;padding:8px 14px;border-radius:6px;font-weight:bold;cursor:pointer;width:100%;">📋 Copiar Alias</button>
+</div>
+<button class="btn-w" onclick="wa()">📲 Enviar Pedido por WhatsApp</button>
+<button class="btn-s" onclick="verC(0)">Seguir comprando</button>
+</div><script>
+const tel="5493518197817";
+let onAdm=false,carro=[],catAct="Todo";
+const cats=[{id:"Todo",t:"📋 Todo"},{id:"Platos",t:"🍽️ Platos"},{id:"Sandwich de Milanesa",t:"🥖 Sándwich Milanesa"},{id:"Lomos",t:"🥪 Lomos"},{id:"Empanadas",t:"🥟 Empanadas"},{id:"Pizzas",t:"🍕 Pizzas"},{id:"Guarniciones",t:"🍟 Guarniciones"},{id:"Pollo a la Parrilla",t:"🍗 Pollo a la Parrilla"},{id:"Bebidas",t:"🥤 Bebidas"}];
+const base=[
+{cat:"Platos",n:"Milanesa a la Napolitana + Guarnición",d:"Con salsa casera, jamón, queso gratinado y guarnición.",p:14000,i:"platos.jpg"},
+{cat:"Platos",n:"Milanesa a Caballo + Ensalada",d:"Milanesa con dos huevos fritos encima y ensalada fresca.",p:14000,i:"platos.jpg"},
+{cat:"Platos",n:"Tortilla de Papas + Ensalada",d:"Tortilla casera bien jugosa acompañada de ensalada.",p:14000,i:"platos.jpg"},
+{cat:"Platos",n:"Costeleta de Cerdo con Puré",d:"Costeleta dorada a la plancha con puré casero.",p:14000,i:"platos.jpg"},
+{cat:"Platos",n:"1/4 Pollo al Horno c/ Papas",d:"Cuarto de pollo dorado al horno con papas.",p:14000,i:"platos.jpg"},
+{cat:"Platos",n:"Hamburguesa al Plato Napolitana",d:"A la napolitana con arroz y huevo frito.",p:14000,i:"platos.jpg"},
+{cat:"Sandwich de Milanesa",n:"Sándwich Milanesa de Carne + Papas",d:"Completo con lechuga, tomate, jamón, queso, huevo y papas.",p:15000,i:"mila.jpg"},
+{cat:"Sandwich de Milanesa",n:"Sándwich Milanesa de Pollo + Papas",d:"Pechuga empanada completa con papas fritas.",p:14000,i:"mila.jpg"},
+{cat:"Sandwich de Milanesa",n:"Sándwich Milanesa de Cerdo + Papas",d:"Milanesa de cerdo completa con papas fritas.",p:13000,i:"mila.jpg"},
+{cat:"Sandwich de Milanesa",n:"Sándwich Milanesa Tucumano + Papas",d:"El auténtico tucumano completo con papas fritas.",p:17000,i:"mila.jpg"},
+{cat:"Sandwich de Milanesa",n:"Sándwich Milanesa Napolitana + Papas",d:"Con salsa, jamón y muzzarella gratinada + papas.",p:16000,i:"mila.jpg"},
+{cat:"Lomos",n:"Lomito de Ternera con Papas",d:"Lomo tierno completo con jamón, queso, huevo y papas.",p:17000,i:"lomo.jpg"},
+{cat:"Lomos",n:"Lomito Doble Carne con Papas",d:"Doble porción de lomo completo con papas fritas.",p:20000,i:"lomo.jpg"},
+{cat:"Lomos",n:"Lomito de Pollo con Papas",d:"Pechuga grillada completa con papas fritas.",p:15000,i:"lomo.jpg"},
+{cat:"Lomos",n:"Lomito Napolitano con Papas",d:"Cubierto con salsa, jamón y queso + papas fritas.",p:18500,i:"lomo.jpg"},
+{cat:"Empanadas",n:"Docena de Empanadas",d:"Criollas, dulces, saladas, árabes, jamón y queso o pollo.",p:20000,i:"empanadas.jpg"},
+{cat:"Empanadas",n:"Docena y Media de Empanadas",d:"18 empanadas. Gustos: criollas, dulces, árabes, J&Q o pollo.",p:29000,i:"empanadas.jpg"},
+{cat:"Empanadas",n:"Media Docena de Empanadas",d:"6 empanadas. Gustos: criollas, dulces, árabes, J&Q o pollo.",p:12000,i:"empanadas.jpg"},{cat:"Pizzas",n:"Pizza Muzzarella",d:"Salsa casera, abundante muzzarella, orégano y aceitunas.",p:12000,i:"pizza.jpg"},
+{cat:"Pizzas",n:"Pizza Napolitana",d:"Muzzarella, rodajas de tomate fresco, ajo, orégano y aceitunas.",p:14000,i:"pizza.jpg"},
+{cat:"Pizzas",n:"Pizza Calabresa",d:"Muzzarella, rodajas de longaniza calabresa y aceitunas.",p:17000,i:"pizza.jpg"},
+{cat:"Pizzas",n:"Pizza Doble Queso",d:"Extra porción de muzzarella gratinada y aceitunas.",p:19000,i:"pizza.jpg"},
+{cat:"Guarniciones",n:"Porción de Papas con Huevos",d:"Papas fritas crocantes con huevos fritos.",p:12000,i:"guarnicion.jpg"},
+{cat:"Guarniciones",n:"Porción de Papas Fritas",d:"Porción abundante de papas fritas doradas.",p:10000,i:"guarnicion.jpg"},
+{cat:"Guarniciones",n:"Ensalada Rusa",d:"Papas, zanahoria, arvejas y mayonesa casera.",p:10000,i:"guarnicion.jpg"},
+{cat:"Guarniciones",n:"Ensalada Mixta",d:"Lechuga, tomate y cebolla fresca.",p:9000,i:"guarnicion.jpg"},
+{cat:"Guarniciones",n:"Fideos con Crema y Queso",d:"Porción abundante con crema y queso rallado.",p:10000,i:"guarnicion.jpg"},
+{cat:"Guarniciones",n:"Puré Mixto (Abundante)",d:"Puré casero de papa y calabaza.",p:10000,i:"guarnicion.jpg"},
+{cat:"Guarniciones",n:"Arroz Blanco con Huevo y Queso",d:"Porción de arroz con huevo y queso.",p:8000,i:"guarnicion.jpg"},
+{cat:"Guarniciones",n:"Omelette Jamón y Queso",d:"Omelette relleno de jamón cocido y queso.",p:7000,i:"guarnicion.jpg"},
+{cat:"Pollo a la Parrilla",n:"Pollo Entero con Papas Fritas Grande",d:"Pollo entero a las brasas con porción grande de papas.",p:30000,i:"pollo.jpg"},
+{cat:"Pollo a la Parrilla",n:"Medio Pollo con Papas Fritas",d:"1/2 pollo a la parrilla con papas fritas.",p:18000,i:"pollo.jpg"},
+{cat:"Pollo a la Parrilla",n:"1/4 de Pollo con Papas Fritas",d:"Cuarto de pollo a la parrilla con papas fritas.",p:12000,i:"pollo.jpg"},
+{cat:"Bebidas",n:"Coca-Cola 500ml",d:"Botella 500ml bien fría.",p:4000,i:"bebidas.jpg"},
+{cat:"Bebidas",n:"Coca-Cola Zero 500ml",d:"Botella 500ml sin azúcar bien fría.",p:4000,i:"bebidas.jpg"},
+{cat:"Bebidas",n:"Fanta 500ml",d:"Botella 500ml bien fría.",p:4000,i:"bebidas.jpg"},
+{cat:"Bebidas",n:"Sprite 500ml",d:"Botella 500ml bien fría.",p:4000,i:"bebidas.jpg"},
+{cat:"Bebidas",n:"Agua Villavicencio",d:"Botella mineral bien fría.",p:4000,i:"bebidas.jpg"},
+{cat:"Bebidas",n:"Cerveza Quilmes 500ml",d:"Lata/botella 500ml bien fría.",p:6000,i:"bebidas.jpg"},
+{cat:"Bebidas",n:"Cerveza Andes Roja 500ml",d:"500ml bien fría.",p:7000,i:"bebidas.jpg"},
+{cat:"Bebidas",n:"Cerveza Andes Rubia 500ml",d:"500ml bien fría.",p:7000,i:"bebidas.jpg"}
+];
+let prods=JSON.parse(localStorage.getItem("nachoCarta2027"))||base;
+function dTabs(){
+const b=document.getElementById("tabs");b.innerHTML="";
+cats.forEach(c=>{
+const btn=document.createElement("button");
+btn.className="tab"+(catAct===c.id?" act":"");
+btn.innerText=c.t;
+btn.onclick=()=>{catAct=c.id;dTabs();dib();};
+b.appendChild(btn);
+});
 }
-html += <div style="text-align:right;margin-top:12px;font-size:1.1rem;"><strong>Total: $${total.toLocaleString('es-AR')}</strong></div>;
-document.getElementById("cart-items").innerHTML = html;
+function dib(){
+const g=document.getElementById("grid");g.innerHTML="";
+prods.forEach((p,idx)=>{
+if(catAct!=="Todo"&&p.cat!==catAct)return;
+const c=document.createElement("div");c.className="card";
+c.innerHTML=`<span class="tag">${p.cat}</span><button class="btn-x" style="display:${onAdm?"block":"none"}" onclick="delP(${idx})">X</button><img src="${p.i}"><div class="info"><h3>${p.n}</h3><p>${p.d}</p><div class="prec">$${p.p}</div><button class="btn-a" onclick="addC(${idx})">+ Agregar</button></div>`;
+g.appendChild(c);
+});
 }
-function toggleAddress() {
-const type = document.getElementById("delivery-type").value;
-document.getElementById("address-group").style.display = type === "Envío a domicilio" ? "block" : "none";
+function adm(){
+if(onAdm){onAdm=false;document.getElementById("admin").style.display="none";dib();return;}
+if(prompt("Clave Admin:")==="1234"){onAdm=true;document.getElementById("admin").style.display="block";dib();}
 }
-function sendWhatsApp() {
-const name = document.getElementById("customer-name").value.trim();
-const delivery = document.getElementById("delivery-type").value;
-const address = document.getElementById("customer-address").value.trim();
-if (!name) return alert("Por favor, escribí tu nombre.");
-if (delivery === "Envío a domicilio" && !address) return alert("Por favor, escribí tu dirección.");
-let message = "¡Hola! Quiero hacer el siguiente pedido:\n\n";
-let total = 0;
-for (const [id, qty] of Object.entries(cart)) {
-const prod = products.find(p => p.id == id);
-const sub = prod.price * qty;
-total += sub;
-message += • ${qty}x ${prod.name} ($${sub.toLocaleString('es-AR')})\n;
+function crear(){
+const cat=document.getElementById("n-cat").value,n=document.getElementById("n-nom").value,d=document.getElementById("n-des").value,p=Number(document.getElementById("n-pre").value),f=document.getElementById("n-fot").files[0];
+if(!n||!p)return alert("Falta nombre o precio");
+if(f){const r=new FileReader();r.onload=e=>saveP(cat,n,d,p,e.target.result);r.readAsDataURL(f);}
+else saveP(cat,n,d,p,"platos.jpg");
 }
-message += \n*Total: $${total.toLocaleString('es-AR')}*;
-message += \n*Cliente:* ${name};
-message += \n*Entrega:* ${delivery};
-if (delivery === "Envío a domicilio") message += \n*Dirección:* ${address};
-window.open(https://wa.me{WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}, "_blank");
+function saveP(cat,n,d,p,i){prods.push({cat,n,d,p,i});localStorage.setItem("nachoCarta2027",JSON.stringify(prods));dib();alert("¡Agregado!");}
+function delP(idx){prods.splice(idx,1);localStorage.setItem("nachoCarta2027",JSON.stringify(prods));dib();}
+function addC(idx){carro.push(prods[idx]);actC();alert("Agregado: "+prods[idx].n);}
+function delC(idx){carro.splice(idx,1);actC();}
+function actC(){
+document.getElementById("cnt").innerText=carro.length;
+const l=document.getElementById("lista");l.innerHTML="";let t=0;
+carro.forEach((c,idx)=>{t+=c.p;l.innerHTML+=`<div class="item"><span><b>${c.n}</b> ($${c.p})</span><button onclick="delC(${idx})">X</button></div>`;});
+document.getElementById("tot").innerText=t;
 }
-renderCategories();
-renderProducts();
-
+function verM(){document.getElementById("mp").style.display=document.getElementById("pago").value==="Transferencia"?"block":"none";}
+function copiarAlias(){navigator.clipboard.writeText("NACHOCABJ120");alert("¡Alias NACHOCABJ120 copiado! Ya podés pegarlo en Naranja X o Mercado Pago.");}
+function verC(v){document.getElementById("carrito").style.display=v?"block":"none";}
+function wa(){
+if(!carro.length)return alert("Carrito vacío");
+let m="Hola *Lo de Nacho*! Pedido:\n",t=0;
+carro.forEach(c=>{m+=`- ${c.n}: $${c.p}\n`;t+=c.p;});
+const nota=document.getElementById("nota").value;
+if(nota)m+=`\n*Aclaraciones:* ${nota}`;
+m+=`\n*Total: $${t}*\n*Cliente:* ${document.getElementById("dir").value}\n*Pago:* ${document.getElementById("pago").value}`;
+window.open(atob("aHR0cHM6Ly9hcGkud2hhdHNhcHAuY29tL3NlbmQ/cGhvbmU9")+tel+"&text="+encodeURIComponent(m),"_blank");
+}
+dTabs();dib();
+</script>
+</body>
+</html>
